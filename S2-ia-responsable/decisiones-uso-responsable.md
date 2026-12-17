@@ -98,4 +98,4 @@ Probamos la maqueta con la **célula Orquídea** y comparamos los dos proyectos.
 
 ---
 
-*Célula Loki — Cohorte C8 — Riwi Medellín*
+*Célula Odin, clan Tesla — Cohorte C8 — Riwi Medellín*
