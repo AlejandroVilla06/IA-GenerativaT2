@@ -26,9 +26,9 @@ Las reglas están en [`semana-02-uso-responsable/script.js`](semana-02-uso-respo
 | Botón «Nueva sesión» | Quien termina puede empezar de cero sin recargar |
 | La clave del modelo vive en el servidor, según el registro de Lovable | No viaja al navegador |
 
-Lo que no se verificó: si el servidor guarda algo de las conversaciones. El código de Lovable no está en este repositorio.
+Lo que no se verificó: si el servidor guarda algo de las conversaciones. El código del servidor de Lovable no está en este repositorio.
 
-Una limitación que sí existe: la clave de OpenRouter es una sola y compartida. El modelo gratuito tiene un cupo de pedidos por minuto y por día para toda la app, según la documentación de OpenRouter. Con muchas personas a la vez, el asistente puede dejar de responder por un rato. Cuando pasa, muestra un error honesto con opción de reintentar. No se hizo una prueba de carga con varios usuarios.
+Una limitación que sí existe: la clave de OpenRouter es una sola y compartida. El modelo gratuito tiene un cupo de pedidos por minuto y por día para toda la app, según la documentación de OpenRouter. Con muchas personas a la vez, el asistente puede dejar de responder por un rato. Cuando pasa, muestra un error honesto con opción de reintentar. Se comprobó que dos navegadores abiertos a la vez no comparten la conversación, pero no se hizo una prueba de carga con muchos usuarios.
 
 ## 3. Aviso de que se usa IA
 
@@ -53,6 +53,7 @@ Qué no se puede prometer: con un modelo real, estas medidas reducen el riesgo, 
 
 | Comprobado | No comprobado |
 |------------|---------------|
-| Las 12 pruebas del repo pasan | Una respuesta real del modelo en la app publicada (ver [`CONEXION-OPENROUTER.md`](CONEXION-OPENROUTER.md)) |
-| La maqueta funciona: estados, error con reintento, derivación y aviso | Qué texto recibe exactamente el modelo en la app de Lovable |
-| Pruebas a mano en la app de Lovable: derivación por salud y por notas, aviso de IA, ocultar un correo | El comportamiento con varios usuarios a la vez |
+| Las 12 pruebas del repo pasan | Qué texto recibe exactamente el modelo (se vio el aviso de que se ocultan los datos, no el envío) |
+| La maqueta funciona: estados, error con reintento, derivación y aviso | El comportamiento con más de dos usuarios a la vez |
+| Enlace público, el 2026-12-17: respuesta real a una pregunta de programación, derivación por salud sin llamar a la IA, aviso de ocultar un correo, aviso de IA, y que la conversación desaparece al recargar | El error con reintento en la app publicada |
+| Dos navegadores a la vez no comparten la conversación; la clave no está en el código del navegador | |

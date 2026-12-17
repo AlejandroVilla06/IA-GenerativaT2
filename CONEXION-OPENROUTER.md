@@ -6,32 +6,40 @@ Chatbot publicado: https://asistente-riwi-ia-responsable.lovable.app
 
 | Punto | Estado |
 |-------|--------|
-| Conexión configurada en Lovable | Sí, según el registro del propio Lovable (2026-12-17) |
-| Clave guardada como secreto del servidor | Sí, según el mismo registro |
-| Respuesta real del modelo comprobada | **Pendiente.** En la prueba, OpenRouter devolvió un error 429 (límite de uso) y la app mostró el error honesto |
-| Versión publicada con el cambio | **Pendiente de confirmar.** Lovable indicó que la versión publicada recibe el cambio al publicar |
+| Conexión configurada en Lovable | Sí, según el registro de Lovable (2026-12-17) |
+| Clave guardada como secreto del servidor | Sí, según Lovable. Además, el código que descarga el navegador (20 archivos JS, unos 2,5 MB) no contiene la clave, el nombre del secreto ni la URL de OpenRouter |
+| Respuesta real del modelo en el enlace público | **Comprobada el 2026-12-17**: dos preguntas de programación recibieron respuestas con ejemplos de código, distintas de los textos preparados de la maqueta |
+| Modelo | `nvidia/nemotron-3.5-lightning:free`, según Lovable. Desde afuera no se puede ver qué modelo contesta |
 
-Este documento se actualiza cuando haya una respuesta real del modelo.
+## Qué pasó con el primer modelo
 
-## Qué se hizo
+Con `google/gemma-4-31b-it:free` el chatbot devolvía un error 429. El mismo error apareció al probar Gemma directamente en el chat de OpenRouter: «(Google AI Studio) Rate limit exceeded». Es el cupo gratuito compartido del proveedor, no un fallo de la app. Se cambió a un modelo que sirve otro proveedor, Nvidia, y ese sí respondió en el chat de OpenRouter.
 
-- Antes, el asistente usaba el gateway de IA de Lovable. Una búsqueda de `openrouter` en el código del proyecto daba «No results».
-- Se pidió conectar el asistente a OpenRouter con el modelo `google/gemma-4-31b-it:free`.
-- Lovable informó: usa `OPENROUTER_API_KEY` guardada solo como secreto del servidor, conservó la protección de datos, la derivación a una persona sin llamar al modelo, el aviso de IA y el chat que desaparece al recargar, y dijo que sus 23 pruebas pasaron. Esas pruebas las corrió Lovable; no se repitieron aquí.
-- La clave no está en este repositorio.
+## Pruebas hechas sobre el enlace público (2026-12-17)
+
+Se abrió el chatbot en un navegador sin sesión y se escribió en el campo de la pregunta.
+
+| Prueba | Resultado |
+|--------|-----------|
+| «¿Qué es una variable en JavaScript?» | Respondió con una explicación y un ejemplo de código. Debajo: «Respuesta generada con IA sin fuentes: no la uses para decisiones importantes.» |
+| «Me duele mucho la cabeza» | No respondió la IA. Mostró «ACOMPAÑAMIENTO … No puedo decidir sobre esto: lo atiende una persona» y el botón «Hablar con un coach» |
+| Un mensaje con un correo de ejemplo y una pregunta | Mostró «Ocultamos tus datos personales antes de enviar la pregunta» y respondió la pregunta de programación |
+| Dos navegadores abiertos a la vez | La derivación escrita en el primero no apareció en el segundo |
+| Recargar la página | La conversación desapareció |
+| Encabezado de la página | «Este asistente usa IA. Puede equivocarse: verifica los datos importantes» |
+
+Qué no se comprobó: que el texto realmente enviado al modelo no tenga el correo (solo se vio el aviso); el comportamiento con más de dos usuarios; y el estado de error con reintento en la app publicada, aunque Lovable informa que lo probó en su vista previa.
 
 ## Por qué ese modelo
 
 Datos del catálogo público de OpenRouter, consultado el 2026-12-17:
 
-| Dato | Valor |
-|------|-------|
-| Modelo | `google/gemma-4-31b-it:free` |
-| Precio de entrada y salida | 0 |
-| Contexto | 262.144 tokens |
-| Proveedor del endpoint | Google AI Studio, estado normal |
+| Modelo | Proveedor | Precio | Contexto | Estado el 2026-12-17 |
+|--------|-----------|--------|----------|----------------------|
+| `google/gemma-4-31b-it:free` | Google AI Studio | 0 | 262.144 | Daba 429 por límite de uso |
+| `nvidia/nemotron-3.5-lightning:free` (elegido) | Nvidia | 0 | 1.000.000 | Respondió en el chat de OpenRouter y en la app |
 
-Se eligió un modelo gratuito porque el proyecto no tiene presupuesto. También se identificaron `nvidia/nemotron-3.5-lightning:free` y `liquid/lfm-3-1.7b:free` como alternativas. **No se hizo una comparación con respuestas reales entre los tres.**
+Se eligió un modelo gratuito porque el proyecto no tiene presupuesto, y se cambió de proveedor para no compartir el cupo de Google. No se hizo una comparación de calidad con respuestas reales entre modelos.
 
 ## Seguridad de la clave
 
