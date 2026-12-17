@@ -10,11 +10,22 @@ El macro reto del módulo es un **asistente de conocimiento** para los coders de
 | 1 | Taller de experiencia de usuario para una aplicación con IA | [`semana-01-maqueta/`](semana-01-maqueta/) |
 | 2 | IA responsable desde el inicio | [`semana-02-uso-responsable/`](semana-02-uso-responsable/) |
 
+## Qué pide la guía de entrega y dónde está
+
+| Pide la guía | Dónde |
+|--------------|-------|
+| Maquetado en HTML (antes de Lovable) | [`semana-01-maqueta/index.html`](semana-01-maqueta/index.html) |
+| Resumen de funciones y decisiones: varios usuarios, aviso de IA y datos inventados | [`RESUMEN-FUNCIONES-Y-DECISIONES.md`](RESUMEN-FUNCIONES-Y-DECISIONES.md) |
+| Conexión con OpenRouter | [`CONEXION-OPENROUTER.md`](CONEXION-OPENROUTER.md) |
+| Chatbot publicado | https://asistente-riwi-ia-responsable.lovable.app |
+
 ## Estructura
 
 ```
 IA-GenerativaT2/
 ├── README.md
+├── RESUMEN-FUNCIONES-Y-DECISIONES.md
+├── CONEXION-OPENROUTER.md
 ├── semana-01-maqueta/
 │   ├── README.md                       # estados, prueba con otro equipo
 │   ├── index.html                      # maqueta navegable del asistente
