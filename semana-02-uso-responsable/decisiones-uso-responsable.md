@@ -59,42 +59,13 @@ Nuestro asistente de conocimiento ayuda a coders de Riwi con dudas del entrenami
 
 ---
 
-## Maqueta del asistente (Semana 1)
-
-La demo de `index.html` es una maqueta sin modelo conectado: las respuestas son textos preparados y así lo indica la interfaz.
-
-| Estado | Cómo se ve |
-|--------|-----------|
-| Vacío | Saludo, alcance del asistente y ejemplos para empezar |
-| Cargando | Mensaje "Pensando…" mientras se procesa |
-| Respuesta | Texto, fuente enlazada y aviso de IA |
-| Sin información | "No tengo información confiable" + botón para hablar con un coach |
-| Error | Mensaje de falla + botón **Reintentar** (escribir `error` para verlo) |
-| Alto impacto | Derivación + botón **Hablar con un coach** |
-
----
-
 ## Cómo verificar
 
 ```bash
 node pruebas.js
 ```
 
-Ejecuta los 7 checks del laboratorio de Moodle y 5 casos propios del asistente. `index.html` muestra la misma evidencia en el navegador.
-
----
-
-## Prueba con otro equipo
-
-Probamos la maqueta con la **célula Orquídea** y comparamos los dos proyectos. La comparación completa está en `comparativa.html`.
-
-**Lo que nos dejó la comparación:**
-
-- **Nuestro fuerte:** las reglas de IA responsable están en código y se pueden probar (`protegerDatos()`, `requiereHumano()`, `aviso()`, `pruebaDeSesgo()`).
-- **El fuerte de Orquídea:** diseño visual, accesibilidad avanzada y fuentes citadas con enlaces.
-- **Ideas de Orquídea que también aplicamos en nuestra maqueta:** fuentes enlazadas en cada respuesta y un estado de error con reintento.
-
-**Nota:** no registramos en el momento qué intentó hacer cada persona ni dónde se confundió. En la próxima prueba lo anotamos mientras ocurre.
+Ejecuta los 7 checks del laboratorio de Moodle y 5 casos propios del asistente. La misma evidencia se ve en el navegador en [`../semana-01-maqueta/index.html`](../semana-01-maqueta/index.html).
 
 ---
 

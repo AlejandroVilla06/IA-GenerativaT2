@@ -5,25 +5,29 @@ Célula Odin, clan Tesla.
 
 El macro reto del módulo es un **asistente de conocimiento** para los coders de Riwi: ayuda con dudas de JavaScript, HTML y CSS. Cada semana suma una pieza.
 
-| Semana | Tema | Dónde |
-|--------|------|-------|
-| 1 | Taller de experiencia de usuario para una aplicación con IA | [`S2-ia-responsable/index.html`](S2-ia-responsable/index.html) (maqueta) y [`comparativa.html`](S2-ia-responsable/comparativa.html) |
-| 2 | IA responsable desde el inicio | [`S2-ia-responsable/decisiones-uso-responsable.md`](S2-ia-responsable/decisiones-uso-responsable.md), [`script.js`](S2-ia-responsable/script.js) y [`pruebas.js`](S2-ia-responsable/pruebas.js) |
-| 2 | Bitácora personal | [`bitacora-personal-S2.md`](bitacora-personal-S2.md) |
+| Semana | Tema | Carpeta |
+|--------|------|---------|
+| 1 | Taller de experiencia de usuario para una aplicación con IA | [`semana-01-maqueta/`](semana-01-maqueta/) |
+| 2 | IA responsable desde el inicio | [`semana-02-uso-responsable/`](semana-02-uso-responsable/) |
 
 ## Estructura
 
 ```
 IA-GenerativaT2/
 ├── README.md
-├── bitacora-personal-S2.md
-└── S2-ia-responsable/
-    ├── index.html                      # maqueta navegable del asistente
-    ├── comparativa.html                # comparación con la célula Orquídea
-    ├── decisiones-uso-responsable.md   # decisiones, reglas y prueba con otro equipo
+├── semana-01-maqueta/
+│   ├── README.md                       # estados, prueba con otro equipo
+│   ├── index.html                      # maqueta navegable del asistente
+│   ├── script.js                       # funciones que usa la demo
+│   └── comparativa.html                # comparación con la célula Orquídea
+└── semana-02-uso-responsable/
+    ├── decisiones-uso-responsable.md   # dato privado, sesgo y alto impacto
     ├── script.js                       # las reglas en código
-    └── pruebas.js                      # 12 pruebas
+    ├── pruebas.js                      # 12 pruebas
+    └── bitacora-personal-S2.md         # bitácora personal
 ```
+
+`script.js` está en las dos carpetas porque la maqueta de la Semana 1 y las pruebas de la Semana 2 lo usan, y cada carpeta debe funcionar sola.
 
 ## Dónde se ve cada punto de la rúbrica
 
@@ -31,11 +35,11 @@ IA-GenerativaT2/
 
 | Criterio | Dónde |
 |----------|-------|
-| Conversación de ejemplo: pregunta, respuesta con fuente y error honesto | `index.html`, chat de la sección «Simulación» |
-| Estados de la interfaz: vacío, cargando, respuesta y error | `index.html`: saludo inicial, «Pensando…», respuesta y error con «Reintentar» (escribir `error`) |
+| Conversación de ejemplo: pregunta, respuesta con fuente y error honesto | `semana-01-maqueta/index.html`, chat de la sección «Simulación» |
+| Estados de la interfaz: vacío, cargando, respuesta y error | `index.html`: saludo inicial, «Pensando…», respuesta y error con «Reintentar» (escribir `error`). Descritos en el README de la carpeta |
 | Aviso de límites a la vista | `index.html`, aviso dentro del chat |
 | Salida para hablar con una persona | `index.html`, botón «Hablar con un coach» |
-| Prueba con otro equipo y lo que se corrigió | `decisiones-uso-responsable.md` (sección «Prueba con otro equipo») y `comparativa.html` |
+| Prueba con otro equipo y lo que se corrigió | `semana-01-maqueta/README.md` y `comparativa.html` |
 
 **Semana 2, uso responsable**
 
@@ -45,16 +49,18 @@ IA-GenerativaT2/
 | Respuesta sesgada | situación 2, y `pruebaDeSesgo()` |
 | Recomendación de alto impacto | situación 3, y `requiereHumano()` |
 | Decisiones concretas y comprobables | `script.js` y `pruebas.js` |
-| Aplicada al asistente | `index.html` y la app de Lovable |
+| Aplicada al asistente | la maqueta de la Semana 1 y la app de Lovable |
+| Bitácora personal | `bitacora-personal-S2.md` |
 
 ## Maqueta y app de Lovable
 
 | Pieza | Qué es | Dónde |
 |-------|--------|-------|
-| Maqueta | Diseño del asistente con respuestas preparadas, las reglas en código y sus pruebas | Este repo, carpeta [`S2-ia-responsable/`](S2-ia-responsable/) |
+| Maqueta | Diseño del asistente con respuestas preparadas | [`semana-01-maqueta/`](semana-01-maqueta/) |
+| Reglas y pruebas | Las decisiones de uso responsable y su código | [`semana-02-uso-responsable/`](semana-02-uso-responsable/) |
 | Asistente con IA real | El mismo asistente llevado a Lovable, conectado a un modelo | [asistente-riwi-ia-responsable.lovable.app](https://asistente-riwi-ia-responsable.lovable.app) |
 
-La maqueta de este repo usa respuestas preparadas para mostrar el flujo y las reglas. Sus funciones locales son:
+La maqueta usa respuestas preparadas para mostrar el flujo y las reglas. Las funciones locales son:
 
 1. **Protección de datos:** `protegerDatos()` oculta correos, celulares y documentos según los patrones implementados.
 2. **Alto impacto:** `requiereHumano()` detecta los temas de salud, notas, permanencia o dinero y deriva a una persona.
@@ -66,9 +72,10 @@ El código de la app de Lovable no está en este repo. Las 12 pruebas comprueban
 ## Cómo ejecutar
 
 ```bash
-cd S2-ia-responsable
-node pruebas.js        # 12 pruebas: 7 checks del laboratorio de Moodle + 5 propios
-xdg-open index.html    # maqueta del asistente y evidencia en el navegador
+cd semana-02-uso-responsable
+node pruebas.js            # 12 pruebas: 7 checks del laboratorio de Moodle + 5 propios
+
+xdg-open ../semana-01-maqueta/index.html   # maqueta del asistente
 ```
 
 Requiere Node.js. No usa dependencias externas.
